@@ -11,7 +11,13 @@ from homeassistant.components.sensor import (
     SensorEntityDescription,
     SensorStateClass,
 )
-from homeassistant.const import PERCENTAGE, UnitOfTemperature
+from homeassistant.const import (
+    CONCENTRATION_PARTS_PER_MILLION,
+    PERCENTAGE,
+    EntityCategory,
+    UnitOfTemperature,
+    UnitOfTime,
+)
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from pyhelty import HeltyData
@@ -57,6 +63,29 @@ SENSORS: tuple[HeltySensorEntityDescription, ...] = (
     ),
 )
 
+# Model-dependent sensors. Only created when the unit actually reports the
+# value at setup: a unit without the hardware reports 0 (e.g. a FlowPlus has no
+# CO2 sensor), so these stay hidden there but appear on capable models.
+OPTIONAL_SENSORS: tuple[HeltySensorEntityDescription, ...] = (
+    HeltySensorEntityDescription(
+        key="carbon_dioxide",
+        translation_key="carbon_dioxide",
+        device_class=SensorDeviceClass.CO2,
+        native_unit_of_measurement=CONCENTRATION_PARTS_PER_MILLION,
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda data: data.co2,
+    ),
+    HeltySensorEntityDescription(
+        key="filter_remaining",
+        translation_key="filter_remaining",
+        device_class=SensorDeviceClass.DURATION,
+        native_unit_of_measurement=UnitOfTime.HOURS,
+        state_class=SensorStateClass.MEASUREMENT,
+        entity_category=EntityCategory.DIAGNOSTIC,
+        value_fn=lambda data: data.filter_hours,
+    ),
+)
+
 
 async def async_setup_entry(
     hass: HomeAssistant,
@@ -65,9 +94,13 @@ async def async_setup_entry(
 ) -> None:
     """Set up Helty sensors."""
     coordinator = entry.runtime_data
-    async_add_entities(
-        HeltySensor(coordinator, description) for description in SENSORS
+    entities = [HeltySensor(coordinator, description) for description in SENSORS]
+    entities.extend(
+        HeltySensor(coordinator, description)
+        for description in OPTIONAL_SENSORS
+        if (value := description.value_fn(coordinator.data)) is not None and value > 0
     )
+    async_add_entities(entities)
 
 
 class HeltySensor(HeltyEntity, SensorEntity):

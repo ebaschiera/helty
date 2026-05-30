@@ -47,6 +47,24 @@ async def test_sensors(
     assert hass.states.get("sensor.vmc_soggiorn_indoor_humidity").state == "42.2"
 
 
+async def test_optional_sensors_absent_when_zero(
+    hass: HomeAssistant, mock_client: AsyncMock, mock_config_entry: MockConfigEntry
+) -> None:
+    # Default data is FlowPlus-like: co2 and filter_hours are 0 -> no entities.
+    await _setup(hass, mock_config_entry)
+    assert hass.states.get("sensor.vmc_soggiorn_co2") is None
+    assert hass.states.get("sensor.vmc_soggiorn_filter_remaining") is None
+
+
+async def test_optional_sensors_present_when_reported(
+    hass: HomeAssistant, mock_client: AsyncMock, mock_config_entry: MockConfigEntry
+) -> None:
+    mock_client.async_get_data.return_value = make_data(co2=812, filter_hours=4300)
+    await _setup(hass, mock_config_entry)
+    assert hass.states.get("sensor.vmc_soggiorn_co2").state == "812"
+    assert hass.states.get("sensor.vmc_soggiorn_filter_remaining").state == "4300"
+
+
 async def test_fan_state_speed(
     hass: HomeAssistant, mock_client: AsyncMock, mock_config_entry: MockConfigEntry
 ) -> None:

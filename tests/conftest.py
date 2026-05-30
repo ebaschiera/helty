@@ -23,9 +23,13 @@ def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
 
 
 def make_data(
-    fan_mode: FanMode = FanMode.LOW, leds_on: bool = True
+    fan_mode: FanMode = FanMode.LOW,
+    leds_on: bool = True,
+    co2: int | None = 0,
+    filter_hours: int | None = 0,
+    light_level: int | None = 0,
 ) -> HeltyData:
-    """Build a representative HeltyData snapshot."""
+    """Build a representative HeltyData snapshot (FlowPlus-like by default)."""
     return HeltyData(
         name=DEVICE_NAME,
         fan_mode=fan_mode,
@@ -33,6 +37,9 @@ def make_data(
         indoor_temperature=28.1,
         outdoor_temperature=31.2,
         indoor_humidity=42.2,
+        co2=co2,
+        filter_hours=filter_hours,
+        light_level=light_level,
         raw_sensors=tuple([281, 312, 422] + [0] * 12),
         raw_status=tuple([int(fan_mode), 10 if leds_on else 0] + [0] * 13),
     )

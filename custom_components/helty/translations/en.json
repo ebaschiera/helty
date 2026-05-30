@@ -38,7 +38,9 @@
     "sensor": {
       "indoor_temperature": { "name": "Indoor temperature" },
       "outdoor_temperature": { "name": "Outdoor temperature" },
-      "indoor_humidity": { "name": "Indoor humidity" }
+      "indoor_humidity": { "name": "Indoor humidity" },
+      "carbon_dioxide": { "name": "CO2" },
+      "filter_remaining": { "name": "Filter remaining" }
     },
     "switch": {
       "led_panel": { "name": "LED panel" }
