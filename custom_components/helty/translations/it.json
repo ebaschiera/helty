@@ -1,0 +1,50 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connetti la tua Helty Flow",
+        "data": {
+          "host": "Host",
+          "port": "Porta"
+        },
+        "data_description": {
+          "host": "L'indirizzo IP o il nome host dell'unità Helty Flow sulla tua rete.",
+          "port": "La porta TCP dell'interfaccia smart dell'unità (di solito 5001)."
+        }
+      },
+      "reconfigure": {
+        "title": "Aggiorna la connessione della Helty Flow",
+        "data": {
+          "host": "Host",
+          "port": "Porta"
+        },
+        "data_description": {
+          "host": "L'indirizzo IP o il nome host dell'unità Helty Flow sulla tua rete.",
+          "port": "La porta TCP dell'interfaccia smart dell'unità (di solito 5001)."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Connessione non riuscita",
+      "unknown": "Errore imprevisto"
+    },
+    "abort": {
+      "already_configured": "Il dispositivo è già configurato",
+      "reconfigure_successful": "Riconfigurazione completata",
+      "wrong_device": "L'unità a questo indirizzo è una Helty Flow diversa da quella in riconfigurazione."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "indoor_temperature": { "name": "Temperatura interna" },
+      "outdoor_temperature": { "name": "Temperatura esterna" },
+      "indoor_humidity": { "name": "Umidità interna" }
+    },
+    "switch": {
+      "led_panel": { "name": "Pannello LED" }
+    },
+    "button": {
+      "reset_filter": { "name": "Reset filtro" }
+    }
+  }
+}

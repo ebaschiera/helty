@@ -1,0 +1,50 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to your Helty Flow",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "The IP address or hostname of the Helty Flow unit on your network.",
+          "port": "The TCP port of the unit's smart interface (usually 5001)."
+        }
+      },
+      "reconfigure": {
+        "title": "Update your Helty Flow connection",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "The IP address or hostname of the Helty Flow unit on your network.",
+          "port": "The TCP port of the unit's smart interface (usually 5001)."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "Device is already configured",
+      "reconfigure_successful": "Re-configuration was successful",
+      "wrong_device": "The unit at this address is a different Helty Flow than the one being reconfigured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "indoor_temperature": { "name": "Indoor temperature" },
+      "outdoor_temperature": { "name": "Outdoor temperature" },
+      "indoor_humidity": { "name": "Indoor humidity" }
+    },
+    "switch": {
+      "led_panel": { "name": "LED panel" }
+    },
+    "button": {
+      "reset_filter": { "name": "Reset filter" }
+    }
+  }
+}
