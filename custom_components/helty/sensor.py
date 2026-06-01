@@ -64,7 +64,7 @@ SENSORS: tuple[HeltySensorEntityDescription, ...] = (
 )
 
 # Model-dependent sensors. Only created when the unit actually reports the
-# value at setup: a unit without the hardware reports 0 (e.g. a FlowPlus has no
+# value at setup: a unit without the hardware reports 0 (e.g. a FlowPLUS has no
 # CO2 sensor), so these stay hidden there but appear on capable models.
 OPTIONAL_SENSORS: tuple[HeltySensorEntityDescription, ...] = (
     HeltySensorEntityDescription(

@@ -1,7 +1,8 @@
 # Helty Flow — Home Assistant integration
 
-Local control of **Helty Flow** decentralised heat-recovery ventilation units
-(MVHR / VMC) that have the smart Wi-Fi interface, such as the **Flow Plus**.
+Local control of [**Helty Flow**](https://www.heltyair.com/) decentralised
+heat-recovery ventilation units (MVHR / VMC) that have the smart Wi-Fi
+interface.
 
 The integration talks to the unit directly on your LAN (TCP, default port
 **5001**) through the [`pyhelty`](https://github.com/ebaschiera/pyhelty)
@@ -9,10 +10,21 @@ library — no cloud, `local_polling`.
 
 ## Supported devices
 
-- Helty Flow units exposing the smart Wi-Fi TCP interface (developed and tested
-  against a **Helty FlowPlus**).
-- Units without the smart Wi-Fi module (e.g. RS-485/Modbus-only models) are
-  **not** supported.
+Any unit in the [Helty Flow](https://www.heltyair.com/) line that has the
+**smart Wi-Fi interface** speaks the same TCP protocol and is expected to work:
+
+- FlowPLUS
+- FlowULTRA
+- Flow40
+- Flow120
+- FlowMANHATTAN
+
+The integration was developed and verified live against a **FlowPLUS**; the
+other models share the same Wi-Fi interface and are expected to be compatible.
+If you run it on a model not listed here, please open an issue with the result.
+
+Units **without** the smart Wi-Fi module (e.g. RS-485/Modbus-only models) are
+**not** supported, as they do not expose this network protocol.
 
 ## Supported functions
 

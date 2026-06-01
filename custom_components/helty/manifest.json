@@ -9,5 +9,5 @@
   "issue_tracker": "https://github.com/ebaschiera/helty/issues",
   "quality_scale": "bronze",
   "requirements": ["pyhelty==0.2.0"],
-  "version": "0.2.0"
+  "version": "0.2.1"
 }
